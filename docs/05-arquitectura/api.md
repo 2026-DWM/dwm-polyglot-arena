@@ -9,7 +9,7 @@ depende_de: [arq-general, roles]
 
 ## Responsabilidades
 - Exponer recursos coherentes y versionables: usuarios, cursos, inscripciones, mazos, tarjetas, lecciones, repasos, actividades, exámenes, medallas, estadísticas, comunidad.
-- Aplicar **todas** las reglas de negocio: SRS, desbloqueos, XP, rachas, medallas, colocación por examen inicial, generación automática de contenido, permisos.
+- Aplicar **todas** las reglas de negocio: SRS, desbloqueos, XP, rachas, medallas, generación automática de contenido, permisos.
 - Autenticar y autorizar por **rol** (Usuario/Profesor/Administrador) y por propiedad del recurso ([roles-y-permisos](../01-dominio/roles-y-permisos.md)).
 - Validar entradas y devolver errores uniformes.
 - Paginación, filtrado y ordenación en listados.

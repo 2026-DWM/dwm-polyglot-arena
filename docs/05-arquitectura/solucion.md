@@ -14,4 +14,4 @@ depende_de: [arq-general, arq-maui]
 | **Contratos compartidos** | DTO y enumeraciones (incluye roles) comunes a cliente y API. |
 | **API** | Controladores, servicios de negocio, seguridad. |
 | **Acceso a datos** | Contexto EF Core, entidades, repositorios, migraciones, semillas. |
-| **Pruebas** | Unitarias de reglas (SRS, XP, rachas, colocación, generación de contenido) e integración de la API. |
+| **Pruebas** | Unitarias de reglas (SRS, XP, rachas, generación de contenido) e integración de la API. |

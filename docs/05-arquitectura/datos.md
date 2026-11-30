@@ -14,7 +14,7 @@ depende_de: [arq-general, modelo-datos]
 - Integridad referencial y transacciones en operaciones compuestas (p. ej. cerrar sesión: guardar repasos, actualizar SRS, sumar XP, evaluar medallas).
 
 ## Consideraciones
-- Índices para: tarjetas vencidas por usuario, búsquedas del repositorio, catálogo de cursos por idioma, historial por fechas.
+- Índices para: tarjetas vencidas por usuario, búsquedas del repositorio, cursos por idioma, historial por fechas.
 - Estadísticas resumidas para aliviar los dashboards.
 - Eliminación lógica para contenido moderado o retirado.
 - El rol es un valor cerrado del usuario ([MOD-R07](../01-dominio/modelo-de-datos.md)).
