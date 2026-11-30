@@ -12,7 +12,7 @@ Polyglot Arena es una plataforma web gamificada para el aprendizaje estructurado
 
 - **Estudio eficiente:** flashcards con repetición espaciada (SRS).
 - **Práctica activa:** actividades (trazo, emparejamiento, construcción de frases).
-- **Evaluación:** examen inicial de colocación y exámenes de nivel cronometrados.
+- **Evaluación:** exámenes de unidad cronometrados (el examen inicial de colocación está [aparcado](../07-decisiones/aparcado.md)).
 - **Motivación:** progresión estilo RPG (mapa, XP, rachas, medallas) y seguimiento en dashboards.
 
 ## Problema
@@ -21,12 +21,12 @@ Quien aprende idiomas con escritura compleja usa herramientas fragmentadas (tarj
 ## Propuesta de valor
 | Para quién | Valor |
 |---|---|
-| Usuario | Cursos claros, examen inicial que lo coloca en su nivel, repasos en el momento óptimo, práctica variada y sensación de avance. |
+| Usuario | Cursos claros con una ruta por unidades, repasos en el momento óptimo, práctica variada y sensación de avance. |
 | Profesor | Herramientas para crear y publicar cursos, mazos y lecciones, y ver cuánto se usan. |
 | Administrador | Control del catálogo oficial, de los idiomas y de la moderación. |
 
 ## Objetivos
-1. Ciclo completo: descubrir curso → examen inicial → estudiar → practicar → evaluar → avanzar.
+1. Ciclo completo: estudiar → practicar → evaluar → avanzar.
 2. Maximizar la retención con repetición espaciada adaptativa.
 3. Fomentar el hábito diario con gamificación.
 4. Dejar que el contenido crezca con profesores y repositorio.
