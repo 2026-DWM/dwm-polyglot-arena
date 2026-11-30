@@ -4,7 +4,7 @@ Guía para agentes de IA y colaboradores que trabajen en este repositorio.
 
 ## Contexto
 
-Polyglot Arena: plataforma web gamificada de aprendizaje de idiomas (Blazor + Blazorise, ASP.NET Core, EF Core, SQL Server). La referencia funcional y arquitectónica está en [`SPECS.md`](./SPECS.md); consúltala antes de proponer cambios y mantenla actualizada si cambian las decisiones.
+Polyglot Arena: plataforma web gamificada de aprendizaje de idiomas (Blazor + Blazorise, ASP.NET Core, EF Core, SQL Server). La referencia funcional y arquitectónica está en [`docs/`](./docs/README.md) (empieza por su índice); [`SPECS.md`](./SPECS.md) es solo un resumen. Consulta la documentación antes de proponer cambios y mantenla actualizada (documento afectado, índice y [registro de decisiones](./docs/07-decisiones/decisiones.md)) si cambian las decisiones. No uses los términos prohibidos del [glosario](./docs/01-dominio/glosario.md).
 
 ## Idioma
 
