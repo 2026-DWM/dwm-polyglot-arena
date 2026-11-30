@@ -22,7 +22,10 @@ depende_de: [mod-gamificacion, mod-flashcards]
 - **Carga futura:** previsión de repasos.
 - **Puntos débiles:** elementos con más fallos.
 - **Calendario de actividad.**
-- **Por curso:** nivel actual y avance de cada curso inscrito.
+- **Por curso:** unidad actual y avance de cada curso inscrito.
+
+## Tarjetas de estadística (moodboard)
+El [moodboard](../04-interfaz/prototipos/moodboard-claro.html) define cuatro tarjetas de resumen: **racha** (días), **gemas acumuladas**, **lecciones completadas** y **precisión media**. Son el núcleo del resumen; el resto de paneles no tiene prototipo.
 
 ## Reglas
 - **DSH-R01** Los datos se derivan del historial; el dashboard no inventa información.
