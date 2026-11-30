@@ -21,6 +21,7 @@ Ocho idiomas en el catálogo ([D-03](../07-decisiones/decisiones.md)). El idioma
 | Árabe | Árabe | **RTL** | **Sí** | Formas contextuales; la UI debe soportar RTL. |
 
 ## Reglas
+- **IDI-R00** *(Aparcado)* Cada idioma ofrecerá un **examen inicial** propio ([aparcado](../07-decisiones/aparcado.md), A-02). No se implementa todavía.
 - **IDI-R01** Añadir un idioma = alta de datos (código, nombre, escritura, dirección, voz) + contenido. Sin cambios de código.
 - **IDI-R02** Cada idioma declara qué actividades aplican (p. ej., el lienzo de trazos solo en escrituras no latinas).
 - **IDI-R03** Cada idioma declara su lectura auxiliar (romaji, pinyin, transliteración) usada en las tarjetas.

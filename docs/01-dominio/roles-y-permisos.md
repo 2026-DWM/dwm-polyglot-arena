@@ -13,8 +13,8 @@ Tres roles ([D-01](../07-decisiones/decisiones.md)). Cada cuenta tiene **un** ro
 
 | Perfil | Descripción | Necesidades clave |
 |---|---|---|
-| **Visitante** (sin rol) | Sin sesión. | Conocer la plataforma, ver cursos ofertados, registrarse. |
-| **Usuario** | Aprende. Perfil principal. | Inscribirse en cursos, estudiar, practicar, examinarse, ver progreso. |
+| **Visitante** (sin rol) | Sin sesión. | Conocer la plataforma, registrarse. |
+| **Usuario** | Aprende. Perfil principal. | Estudiar, practicar, examinarse, ver progreso. |
 | **Profesor** | Crea contenido. | Editor cómodo, control de visibilidad, ver uso de su contenido. |
 | **Administrador** | Gobierna la plataforma. | Catálogo oficial, idiomas, medallas, moderación, gestión de cuentas. |
 
@@ -22,10 +22,8 @@ Tres roles ([D-01](../07-decisiones/decisiones.md)). Cada cuenta tiene **un** ro
 
 | Capacidad | Visitante | Usuario | Profesor | Administrador |
 |---|:-:|:-:|:-:|:-:|
-| Ver pantalla principal y cursos ofertados | ✔ | ✔ | ✔ | ✔ |
 | Explorar mazos públicos (solo lectura) | ✔ | ✔ | ✔ | ✔ |
 | Registrarse / iniciar sesión | ✔ | — | — | — |
-| Inscribirse en un curso, hacer examen inicial | — | ✔ | ✔ | ✔ |
 | Estudiar, practicar, examinarse | — | ✔ | ✔ | ✔ |
 | Ver su dashboard y su perfil («Mis cursos») | — | ✔ | ✔ | ✔ |
 | Cambiar sus ajustes (tema, idioma de interfaz…) | — | ✔ | ✔ | ✔ |
