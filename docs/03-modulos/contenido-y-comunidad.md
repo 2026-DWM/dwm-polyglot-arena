@@ -21,11 +21,11 @@ Hay **dos tipos** ([D-04](../07-decisiones/decisiones.md)):
 - **CON-R04** «Generación automática» significa **por reglas**; el uso de IA generativa está pendiente ([P-01](../07-decisiones/pendientes.md)).
 
 ## Editor (Profesor / Administrador)
-- **CON-R05** Crear, editar y eliminar cursos, niveles, lecciones, mazos y tarjetas; reordenar y etiquetar.
-- **CON-R06** Agrupar tarjetas en lecciones y lecciones en niveles.
+- **CON-R05** Crear, editar y eliminar cursos, unidades, lecciones, mazos y tarjetas; reordenar y etiquetar.
+- **CON-R06** Agrupar tarjetas en lecciones y lecciones en unidades.
 - **CON-R07** Importación en lote (p. ej. CSV): mejora deseable.
 - **CON-R08** Vista previa tal como la verá el usuario.
-- **CON-R09** Un curso en *borrador* no aparece en la oferta; al *publicarse* sí.
+- **CON-R09** Un curso en *borrador* no es visible para los usuarios; al *publicarse* sí.
 
 ## Visibilidad de mazos
 - **CON-R10** Cada mazo es *privado*, *no listado* (por enlace) o *público*.
