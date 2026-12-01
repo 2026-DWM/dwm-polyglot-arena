@@ -27,10 +27,10 @@ depende_de: [glosario, roles, cursos-niveles, idiomas]
 | **Intento de Actividad** | Resultado de una partida de una actividad. |
 | **Examen / Intento de Examen** | Definición de examen (inicial o de nivel) y resultado de cada intento. |
 | **Problema del día** | Reto diario (uno por usuario y día) con su resultado y XP extra. |
-| **Artículo de Tienda** | Elemento canjeable por gemas *(por definir, [P-13](../07-decisiones/pendientes.md))*. |
+| **Artículo de Tienda** | Elemento canjeable por créditos *(por definir, [P-13](../07-decisiones/pendientes.md))*. |
 | **Medalla** | Definición de logro: nombre, descripción, condición, icono. |
 | **Medalla Obtenida** | Usuario ↔ Medalla con fecha. |
-| **Estadística de Usuario** | XP total, **gemas**, racha actual y mejor, XP del día, última actividad. |
+| **Estadística de Usuario** | XP total, **créditos**, racha actual y mejor, XP del día, última actividad. |
 | **Valoración** | Puntuación y comentario de un usuario sobre un mazo/curso público. |
 | **Clonación** | Mazo copia → mazo original, con fecha. |
 | **Reporte** | Denuncia de contenido con motivo y estado. |

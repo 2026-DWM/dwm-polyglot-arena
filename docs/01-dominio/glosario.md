@@ -29,7 +29,7 @@ depende_de: []
 | **Nivel del curso** | Etiqueta descriptiva de dificultad (p. ej. «Intermedio»); no es MCER ni controla el desbloqueo. |
 | **Hito** | Último nodo de una unidad: su examen. |
 | **Lección** | Nodo de la ruta: tarjetas + actividades. |
-| **Gemas** | Moneda virtual del usuario; se gasta en la Tienda. |
+| **Créditos** | Moneda virtual del usuario (icono de tarjeta de crédito); se gasta en la Tienda. **No es XP**: son magnitudes distintas y no se mezclan. |
 | **Problema del día** | Reto diario corto que da XP extra. |
 | **Meta diaria** | Objetivo diario de XP. |
 | **Tilde** | Nombre de marca que aparece en los prototipos HTML ([P-11](../07-decisiones/pendientes.md)). |
