@@ -47,10 +47,10 @@ docs/
 │       └── *.html                     inicio-{claro,oscuro,mobile-claro,mobile-oscuro}, moodboard-{claro,oscuro}
 ├── 05-arquitectura/
 │   ├── vision-general.md              Tres capas
-│   ├── presentacion.md                Blazor + Blazorise + JS Interop
+│   ├── presentacion.md                Next.js + Tailwind (frontend, /web)
 │   ├── api.md                         ASP.NET Core
 │   ├── datos.md                       EF Core + SQL Server
-│   ├── reutilizacion-maui.md          Pautas para MAUI
+│   ├── reutilizacion-maui.md          (obsoleto) pautas para MAUI
 │   └── solucion.md                    Proyectos de la solución
 ├── 06-calidad/
 │   └── requisitos-no-funcionales.md
@@ -81,7 +81,7 @@ docs/
 | Colores, tipografía, componentes, breakpoints | [sistema-de-diseno](./04-interfaz/sistema-de-diseno.md) |
 | Tema claro/oscuro y ajustes | [ajustes-y-tema](./04-interfaz/ajustes-y-tema.md) |
 | Entidades de datos | [modelo-de-datos](./01-dominio/modelo-de-datos.md) |
-| Capas, proyectos, MAUI | [05-arquitectura](./05-arquitectura/vision-general.md) |
+| Capas, proyectos | [05-arquitectura](./05-arquitectura/vision-general.md) |
 | Qué se decidió / qué falta | [decisiones](./07-decisiones/decisiones.md), [pendientes](./07-decisiones/pendientes.md) |
 
 ## Convenciones de los documentos

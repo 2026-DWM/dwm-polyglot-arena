@@ -12,12 +12,12 @@ depende_de: [vision]
 - Tres roles: Usuario, Profesor, Administrador ([roles-y-permisos](../01-dominio/roles-y-permisos.md)).
 - Ocho idiomas en el modelo; el contenido semilla se carga de forma progresiva ([P-02](../07-decisiones/pendientes.md)).
 - Tema claro y oscuro ([ajustes-y-tema](../04-interfaz/ajustes-y-tema.md)) según los [prototipos](../04-interfaz/prototipos/README.md).
-- Ranking, Logros, Tienda (gemas), Problema del día y Traducir, presentes en la navegación de los prototipos ([gamificacion](../03-modulos/gamificacion.md)).
+- Ranking, Tienda (créditos), Problema del día y Traducir en la navegación; Logros dentro de Mi perfil ([gamificacion](../03-modulos/gamificacion.md)).
 
 ## Fuera (por ahora)
 - Reconocimiento automático de escritura manuscrita con IA.
 - Chat o mensajería entre usuarios.
-- Monetización con dinero real (las **gemas** son moneda virtual).
+- Monetización con dinero real (los **créditos** son moneda virtual).
 - Aplicación móvil nativa y modo offline completo.
 
 ## Extensibilidad

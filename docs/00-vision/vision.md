@@ -30,5 +30,5 @@ Quien aprende idiomas con escritura compleja usa herramientas fragmentadas (tarj
 2. Maximizar la retención con repetición espaciada adaptativa.
 3. Fomentar el hábito diario con gamificación.
 4. Dejar que el contenido crezca con profesores y repositorio.
-5. Interfaz modular reutilizable en una futura app híbrida (.NET MAUI) — ver [reutilizacion-maui](../05-arquitectura/reutilizacion-maui.md).
+5. Interfaz web responsive, con el mismo diseño en móvil y escritorio ([presentacion](../05-arquitectura/presentacion.md)).
 6. Añadir idiomas debe ser cuestión de **contenido**, no de rediseño.

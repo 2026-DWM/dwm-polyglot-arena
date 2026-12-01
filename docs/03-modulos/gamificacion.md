@@ -7,7 +7,7 @@ depende_de: [cursos-niveles, mod-flashcards, mod-actividades, mod-examenes]
 
 # Gamificación y progresión
 
-> Fuente de verdad: [prototipos HTML](../04-interfaz/prototipos/README.md). Barra lateral: *Ranking*, *Logros*, *Tienda*; cabecera: racha y gemas; panel derecho: *Meta diaria* y *Problema del día*.
+> Fuente de verdad: [prototipos HTML](../04-interfaz/prototipos/README.md). Barra lateral: *Ranking* y *Tienda* (*Logros* vive dentro de Mi perfil); cabecera: racha y créditos; panel derecho: *Meta diaria* y *Problema del día*.
 
 ## Ruta de aprendizaje (mapa)
 Camino de nodos en zigzag dentro de una unidad ([cursos-y-niveles](../01-dominio/cursos-y-niveles.md)). Estados: *completado*, *activo*, *bloqueado*, *hito*.
@@ -29,20 +29,20 @@ Camino de nodos en zigzag dentro de una unidad ([cursos-y-niveles](../01-dominio
 - **GAM-R10** Se pierde si se salta un día; «congelación» opcional.
 - **GAM-R11** Los días se calculan con la zona horaria del usuario.
 
-## Gemas y tienda
-- **GAM-R12** Las **gemas** son la moneda virtual del usuario (cabecera: «1.240»; estadística «gemas acumuladas»). Se gastan en la **Tienda**.
-- **GAM-R13** Qué da gemas y qué se vende en la tienda **no está definido** ([P-13](../07-decisiones/pendientes.md)). La monetización con dinero real sigue fuera de alcance.
+## Créditos y tienda
+- **GAM-R12** Los **créditos** son la moneda virtual del usuario (cabecera: píldora rosa con icono de tarjeta de crédito, «1.240»; estadística «créditos acumulados»). Se gastan en la **Tienda**. **XP y créditos no se mezclan** en datos ni interfaz.
+- **GAM-R13** Qué da créditos y qué se vende en la tienda **no está definido** ([P-13](../07-decisiones/pendientes.md)). La monetización con dinero real sigue fuera de alcance.
 
 ## Ranking
 - **GAM-R14** Pantalla *Ranking* con clasificación de usuarios. Métrica, ámbito y privacidad: [P-14](../07-decisiones/pendientes.md).
 
 ## Logros (medallas)
-- **GAM-R15** Pantalla *Logros* con el catálogo de medallas, definido como datos (nombre, descripción, condición, icono); ej.: *primera lección*, *racha de 7 días*, *100 palabras dominadas*, *examen perfecto*.
+- **GAM-R15** Sección *Logros* dentro de *Mi perfil* con el catálogo de medallas, definido como datos (nombre, descripción, condición, icono); ej.: *primera lección*, *racha de 7 días*, *100 palabras dominadas*, *examen perfecto*.
 - **GAM-R16** **Sin jerarquía de metales**: cada medalla es única ([D-02](../07-decisiones/decisiones.md)).
 - **GAM-R17** Se conceden automáticamente, se notifican y guardan fecha.
 
 ## Estadísticas de resumen (tarjetas)
-Racha en días · gemas acumuladas · lecciones completadas · precisión media. ([dashboards](./dashboards.md))
+Racha en días · créditos acumulados · lecciones completadas · precisión media. ([dashboards](./dashboards.md))
 
 ## Conexiones
 Consume eventos de Flashcards, Actividades, Exámenes y Contenido; produce datos para [Dashboards](./dashboards.md) y el perfil.

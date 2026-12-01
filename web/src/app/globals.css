@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/*
+ * Sistema de diseño de Tilde. Fuente: design/moodboard-claro.html y design/moodboard-oscuro.html.
+ * Estética plana y mate: sin sombras ni degradados; profundidad solo con tono y bordes de 1px.
+ * Los pasteles y el CTA no cambian entre temas; cambian fondos, texto y bordes.
+ */
+:root {
+  color-scheme: light;
+  --bg: #fffdfc;
+  --surface: #ffffff;
+  --border: #eae5f0;
+  --sidebar: #2a1b3d;
+  --sb-text: #fffdfc;
+  --sb-muted: #bfb3cf;
+  --sb-border: #2a1b3d;
+  --sb-hover: #3a2a50;
+  --text: #2a1b3d;
+  --text2: #6b5e7a;
+  --cta: #5e60ce;
+  --cta-text: #ffffff;
+  --cta-hover: #4f51b8;
+  --cta-press: #4244a0;
+  --pink: #fc9fcc;
+  --yellow: #fafc9f;
+  --on-pastel: #2a1b3d;
+  --locked: #ede9f2;
+  --locked-border: #ddd6e6;
+  --locked-ico: #9a8faa;
+  --track: #eae5f0;
+  --disabled-bg: #efebf3;
+  --disabled-text: #9a8faa;
+  --error: #b4233c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #16141f;
+    --surface: #221f2e;
+    --border: #343045;
+    --sidebar: #1d1928;
+    --sb-text: #f5f3f7;
+    --sb-muted: #a8a1b5;
+    --sb-border: #343045;
+    --sb-hover: #262236;
+    --text: #f5f3f7;
+    --text2: #a8a1b5;
+    --cta-text: #f5f3f7;
+    --cta-hover: #6e70da;
+    --cta-press: #5254c0;
+    --on-pastel: #16141f;
+    --locked: #2a2638;
+    --locked-border: #343045;
+    --locked-ico: #7e7790;
+    --track: #343045;
+    --disabled-bg: #2a2638;
+    --disabled-text: #7e7790;
+    --error: #ff8fa3;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-sidebar: var(--sidebar);
+  --color-sb-text: var(--sb-text);
+  --color-sb-muted: var(--sb-muted);
+  --color-sb-border: var(--sb-border);
+  --color-sb-hover: var(--sb-hover);
+  --color-text: var(--text);
+  --color-text2: var(--text2);
+  --color-cta: var(--cta);
+  --color-cta-text: var(--cta-text);
+  --color-cta-hover: var(--cta-hover);
+  --color-cta-press: var(--cta-press);
+  --color-pink: var(--pink);
+  --color-yellow: var(--yellow);
+  --color-on-pastel: var(--on-pastel);
+  --color-locked: var(--locked);
+  --color-locked-border: var(--locked-border);
+  --color-locked-ico: var(--locked-ico);
+  --color-track: var(--track);
+  --color-disabled-bg: var(--disabled-bg);
+  --color-disabled-text: var(--disabled-text);
+  --color-error: var(--error);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* Ancho de la columna de contenido en pantallas ≤860px. */
+  --maxw: 430px;
+}
+
+@media (min-width: 521px) {
+  html {
+    --maxw: 560px;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cta);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

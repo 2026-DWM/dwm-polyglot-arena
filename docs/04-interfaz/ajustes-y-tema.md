@@ -26,4 +26,4 @@ Temas en los prototipos: [Inicio claro](./prototipos/inicio-claro.html) / [oscur
 - **TEM-R03** La elección se guarda en el perfil del usuario con sesión; el visitante la conserva en el navegador.
 - **TEM-R04** Los contrastes cumplen requisitos de accesibilidad en ambos temas ([requisitos-no-funcionales](../06-calidad/requisitos-no-funcionales.md)).
 - **TEM-R05** Los componentes compartidos (gráficos, lienzo, medallas) leen los tokens del tema; no usan colores fijos.
-- **TEM-R06** El tema se define en la biblioteca de UI compartida para poder reutilizarlo en MAUI ([reutilizacion-maui](../05-arquitectura/reutilizacion-maui.md)).
+- **TEM-R06** Los tokens del tema viven en `web/src/app/globals.css`; en v0 el tema sigue `prefers-color-scheme` y aún no hay selector manual.

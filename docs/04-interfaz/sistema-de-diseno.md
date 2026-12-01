@@ -71,4 +71,4 @@ Cada componente interactivo define reposo, hover, pulsado, foco y desactivado.
 | 1101 px + | Escritorio: barra lateral + columna derecha de 320 px. |
 
 ## Componentes de muestra (copy del moodboard)
-Etiquetas: «Racha de 12 días», «Nivel intermedio», «Nuevo», «Repaso». Interruptores: «Recordatorio diario», «Efectos de sonido», «Modo concentración». Estadísticas: racha (días), gemas acumuladas, lecciones completadas, precisión media.
+Etiquetas: «Racha de 12 días», «Nivel intermedio», «Nuevo», «Repaso». Interruptores: «Recordatorio diario», «Efectos de sonido», «Modo concentración». Estadísticas: racha (días), créditos acumulados, lecciones completadas, precisión media.

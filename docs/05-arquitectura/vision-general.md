@@ -7,29 +7,28 @@ depende_de: []
 
 # Arquitectura lógica
 
-Tres capas con comunicación unidireccional: la presentación solo habla con la API, y solo la API habla con los datos.
+Frontend y backend son **proyectos independientes con despliegue separado** ([D-16](../07-decisiones/decisiones.md)). El frontend solo habla con la API, y solo la API habla con los datos.
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│  PRESENTACIÓN — SPA Blazor (Razor + Blazorise)               │
-│  Páginas · Componentes · Estado de cliente · JS Interop      │
+│  FRONTEND — /web · Next.js (App Router) + TypeScript         │
+│  Tailwind · lucide-react · TanStack Query                    │
 └───────────────────────────────┬──────────────────────────────┘
-                                │  HTTP / JSON (REST)
+                                │  HTTP / JSON (REST + OpenAPI)
 ┌───────────────────────────────▼──────────────────────────────┐
-│  SERVICIOS — ASP.NET Core MVC (API REST)                     │
-│  Controladores · Lógica de negocio · Auth · Validación       │
+│  API — /api · ASP.NET Core Web API (.NET LTS)                │
+│  Endpoints · Lógica de negocio · Autenticación · Validación  │
 └───────────────────────────────┬──────────────────────────────┘
-                                │  Acceso a datos
+                                │  Acceso a datos (previsto)
 ┌───────────────────────────────▼──────────────────────────────┐
-│  DATOS — EF Core + SQL Server                                │
-│  Entidades · Repositorios · Migraciones                      │
+│  DATOS — EF Core + SQL Server (previsto; sin BD en v0)       │
 └──────────────────────────────────────────────────────────────┘
 ```
 
-Detalle: [presentacion](./presentacion.md) · [api](./api.md) · [datos](./datos.md) · [reutilizacion-maui](./reutilizacion-maui.md) · [solucion](./solucion.md).
+Detalle: [presentacion](./presentacion.md) · [api](./api.md) · [datos](./datos.md) · [solucion](./solucion.md).
 
 ## Reglas
-- **ARQ-R01** La presentación nunca accede a la base de datos.
+- **ARQ-R01** El frontend nunca accede a la base de datos.
 - **ARQ-R02** Ninguna regla crítica reside en el cliente.
 - **ARQ-R03** Los módulos de negocio se comunican mediante eventos de actividad ([modulos](../03-modulos/README.md)).
-- **ARQ-R04** Blazor WebAssembly vs. Server está pendiente ([P-07](../07-decisiones/pendientes.md)); la arquitectura vale para ambos.
+- **ARQ-R04** El contrato entre frontend y API es el OpenAPI que publica la API; el cliente se generará a partir de él.
