@@ -158,7 +158,7 @@ export function CourseSwitcher() {
               type="button"
               aria-label={es.courseSwitcher.close}
               onClick={() => setPanelOpen(false)}
-              className="grid size-9 cursor-pointer place-items-center rounded-[10px] text-text2 hover:text-text"
+              className="grid size-9 cursor-pointer place-items-center rounded-[10px] text-text2 hover:text-text max-[860px]:size-11"
             >
               <X size={20} strokeWidth={1.6} aria-hidden="true" />
             </button>
