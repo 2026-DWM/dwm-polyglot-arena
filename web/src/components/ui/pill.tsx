@@ -21,7 +21,7 @@ export function Pill({ tone, icon: Icon, children, className }: PillProps) {
   return (
     <span
       className={cn(
-        "inline-flex h-[30px] items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-on-pastel",
+        "inline-flex h-[30px] items-center gap-[7px] rounded-full pr-3.5 pl-3 text-[15px] font-semibold text-on-pastel",
         tones[tone],
         className,
       )}

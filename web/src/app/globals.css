@@ -96,6 +96,14 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Ancho de la columna de contenido en pantallas ≤860px. */
+  --maxw: 430px;
+}
+
+@media (min-width: 521px) {
+  html {
+    --maxw: 560px;
+  }
 }
 
 body {
