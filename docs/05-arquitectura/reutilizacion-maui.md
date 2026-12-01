@@ -1,16 +1,17 @@
 ---
 id: arq-maui
-titulo: Reutilización futura en .NET MAUI
-estado: borrador
+titulo: Reutilización futura en .NET MAUI (obsoleto)
+estado: obsoleto
 depende_de: [arq-presentacion]
 ---
 
-# Diseño para MAUI Blazor Hybrid
+# Reutilización en MAUI — obsoleto
 
-1. **MAU-R01** Los componentes Razor viven en una librería de clases independiente del anfitrión web.
-2. **MAU-R02** Lo específico de plataforma (voz, lienzo, almacenamiento local, notificaciones, preferencia de tema) se accede mediante **interfaces**; cada anfitrión aporta su implementación.
-3. **MAU-R03** El acceso a la API está en un cliente tipado compartido.
-4. **MAU-R04** Los DTO y enumeraciones viven en una librería común (API y clientes).
-5. **MAU-R05** Diseño responsive y táctil desde el inicio.
-6. **MAU-R06** Sin lógica de negocio en la UI: los clientes son finos.
-7. **MAU-R07** El tema claro/oscuro vive en la librería de UI ([TEM-R06](../04-interfaz/ajustes-y-tema.md)).
+Esta página describía pautas para una app híbrida MAUI Blazor. **Ya no aplica**: el frontend es Next.js ([D-16](../07-decisiones/decisiones.md)). Se conserva solo para trazabilidad; las reglas `MAU-R01`–`MAU-R07` quedan retiradas.
+
+Lo que sigue siendo válido como principio:
+- El acceso a la API está en una capa propia (`web/src/lib/api`), sustituible por el cliente generado desde el OpenAPI.
+- Sin lógica de negocio en la interfaz: los clientes son finos.
+- Diseño responsive y táctil desde el inicio.
+
+Una app móvil futura queda **pendiente de decisión** ([P-23](../07-decisiones/pendientes.md)).

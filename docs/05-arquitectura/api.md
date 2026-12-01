@@ -5,9 +5,12 @@ estado: borrador
 depende_de: [arq-general, roles]
 ---
 
-# Capa de servicios — ASP.NET Core MVC
+# Capa de servicios — `/api` (ASP.NET Core Web API)
 
-## Responsabilidades
+## Estado en v0
+Minimal API en .NET LTS con `GET /health`, OpenAPI en `/openapi/v1.json` y CORS explícito solo para `http://localhost:3000`. Sin base de datos ni autenticación. Ver `api/README.md`.
+
+## Responsabilidades (objetivo)
 - Exponer recursos coherentes y versionables: usuarios, cursos, inscripciones, mazos, tarjetas, lecciones, repasos, actividades, exámenes, medallas, estadísticas, comunidad.
 - Aplicar **todas** las reglas de negocio: SRS, desbloqueos, XP, rachas, medallas, generación automática de contenido, permisos.
 - Autenticar y autorizar por **rol** (Usuario/Profesor/Administrador) y por propiedad del recurso ([roles-y-permisos](../01-dominio/roles-y-permisos.md)).
