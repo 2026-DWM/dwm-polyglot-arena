@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Inicio mobile · Tema oscuro — Tilde</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:dark;
+--bg:#16141F;--surface:#221F2E;--border:#343045;--sidebar:#1D1928;--sb-text:#F5F3F7;--sb-muted:#A8A1B5;--sb-border:#343045;--sb-hover:#262236;
+--text:#F5F3F7;--text2:#A8A1B5;--cta:#5E60CE;--cta-text:#F5F3F7;--cta-hover:#6E70DA;--pink:#FC9FCC;--yellow:#FAFC9F;--on-pastel:#16141F;
+--locked:#2A2638;--locked-border:#343045;--locked-ico:#7E7790;--track:#343045;--disabled-bg:#2A2638;--disabled-text:#7E7790;
+--cta-press:#5254C0;--error:#FF8FA3;--r-sm:8px;--r-md:12px;--r-lg:16px;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans','Inter',sans-serif;letter-spacing:-.015em;line-height:1.2}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cta);outline-offset:3px}
+.ico{flex:none}
+.logo{display:inline-flex;align-items:center;gap:10px}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--pink);color:var(--on-pastel);display:grid;place-items:center}
+.logo-word{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--r-md);border:1px solid transparent;font-weight:600;font-size:15px;cursor:pointer;transition:background-color .15s,border-color .15s}
+.btn-primary{background:var(--cta);color:var(--cta-text)}
+.btn-primary:hover{background:var(--cta-hover)}
+.btn-secondary{background:transparent;border-color:var(--border);color:var(--text)}
+.btn-secondary:hover{border-color:var(--text2)}
+.btn:disabled{background:var(--disabled-bg);color:var(--disabled-text);border-color:transparent;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 14px 0 12px;border-radius:999px;font-size:15px;font-weight:600;color:var(--on-pastel)}
+.pill-pink{background:var(--pink)}.pill-yellow{background:var(--yellow)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px}
+.bar{height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.bar>span{display:block;height:100%;border-radius:999px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Selector de idioma */
+.code{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;letter-spacing:.02em;background:var(--yellow);color:var(--on-pastel);flex:none}
+.code.line{background:transparent;border:1px solid var(--border);color:var(--text)}
+.lang-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 12px;margin:0 0 20px;border-radius:var(--r-md);border:1px solid color-mix(in srgb,var(--sb-text) 22%,transparent);background:transparent;color:var(--sb-text);cursor:pointer;text-align:left;transition:background-color .15s,border-color .15s}
+.lang-btn:hover{background:var(--sb-hover);border-color:color-mix(in srgb,var(--sb-text) 40%,transparent)}
+.lang-btn:focus-visible{outline:2px solid var(--sb-text);outline-offset:2px}
+.lang-btn small{display:block;font-size:12px;color:var(--sb-muted);line-height:1.2}
+.lang-btn b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.lang-btn>.ico{margin-left:auto;color:var(--sb-muted)}
+.lang-layer{position:fixed;inset:0;z-index:30;display:none;background:rgba(0,0,0,.3)}
+.lang-layer.open{display:block}
+.lang-panel{position:fixed;left:268px;top:76px;width:min(380px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow:auto;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px}
+.lp-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lp-head h2{font-size:17px;font-weight:700}
+.lp-close{width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:var(--text2);display:grid;place-items:center;cursor:pointer}
+.lp-close:hover{color:var(--text)}
+.lp-sub{color:var(--text2);font-size:13px;margin-top:2px}
+.lp-label{font-size:12px;font-weight:600;color:var(--text2);margin:18px 0 8px}
+.lcards{display:grid;gap:8px}
+.lcard{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg);text-align:left;cursor:pointer;transition:border-color .15s}
+.lcard:hover{border-color:var(--text2)}
+.lcard:focus-visible{outline:2px solid var(--cta);outline-offset:2px}
+.lcard[aria-current="true"]{border-color:var(--cta)}
+.lcard .meta{flex:1;min-width:0}
+.lcard b{font-weight:600;font-size:15px;display:block}
+.lcard small{color:var(--text2);font-size:13px}
+.lcard .bar{margin-top:6px;height:6px}
+.tag{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;flex:none}
+.tag.cur{background:var(--cta);color:var(--cta-text)}
+.tag.new{border:1px solid var(--border);color:var(--text2)}
+.modal-layer{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(0,0,0,.5);padding:16px}
+.modal-layer.open{display:grid}
+.modal{width:min(420px,100%);background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px}
+.modal .code{width:48px;height:48px;font-size:16px;margin-bottom:16px}
+.modal h2{font-size:20px;font-weight:800;margin-bottom:8px}
+.modal p{color:var(--text2);font-size:14px;margin-bottom:24px}
+.modal .acts{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+@media (max-width:860px){.lang-panel{left:50%;top:50%;transform:translate(-50%,-50%)}}
+
+/* Breakpoints del sistema (coinciden con las versiones de escritorio):
+   base (mobile-first): 0–520px  → menú hamburguesa + panel lateral
+   tablet: 521–860px             → mismo menú hamburguesa, contenido centrado
+   laptop: 861–1100px            → sidebar fijo, columna derecha apilada arriba
+   desktop: 1101px+              → sidebar fijo + columna derecha de 320px */
+:root{--cta-bar:72px;--maxw:430px}
+body{background:var(--bg)}
+.phone{max-width:var(--maxw);margin:0 auto;min-height:100vh;position:relative;padding-bottom:calc(var(--cta-bar) + 24px + env(safe-area-inset-bottom))}
+@media (min-width:431px){.phone{border-left:1px solid var(--border);border-right:1px solid var(--border)}}
+.fixed{position:fixed;left:50%;transform:translateX(-50%);width:min(100%,var(--maxw))}
+.appbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));background:var(--bg);border-bottom:1px solid var(--border)}
+.appbar .logo-mark{width:30px;height:30px}
+.appbar .l{display:flex;align-items:center;gap:8px}
+.burger{width:44px;height:44px;margin-left:-8px;border:0;background:transparent;color:var(--text);display:grid;place-items:center;border-radius:12px;cursor:pointer}
+.appbar .logo-word{font-size:18px}
+.pills{display:flex;gap:8px}
+.pill{height:32px}
+.hello{padding:20px 16px 4px}
+.hello h1{font-size:22px;font-weight:800}
+.hello p{color:var(--text2);font-size:14px;margin-top:2px}
+.stack{display:flex;flex-direction:column;gap:12px;padding:16px}
+.card{padding:16px;border-radius:14px}
+.unit{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.unit h2{font-size:16px;font-weight:700}
+.unit p{color:var(--text2);font-size:13px}
+.goal{display:flex;align-items:center;gap:16px}
+.ring{position:relative;width:68px;height:68px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;font-family:'Plus Jakarta Sans';font-weight:800;font-size:17px}
+.goal h3{font-size:15px;font-weight:700}
+.goal p{font-size:13px;color:var(--text2);margin-top:2px}
+.potd{display:flex;align-items:center;gap:14px;background:var(--yellow);border-color:var(--yellow);color:var(--on-pastel)}
+.potd .chip{width:40px;height:40px;border-radius:11px;background:var(--on-pastel);color:var(--yellow);display:grid;place-items:center;flex:none}
+.potd h3{font-size:15px;font-weight:700}
+.potd p{font-size:13px;opacity:.85}
+.potd .go{margin-left:auto;flex:none;height:44px;padding:0 14px;border-radius:11px;border:0;background:var(--on-pastel);color:var(--yellow);font-weight:600;cursor:pointer}
+.path{list-style:none;display:flex;flex-direction:column;align-items:center;gap:24px;padding:28px 0 8px}
+.step{display:flex;flex-direction:column;align-items:center;gap:6px;width:150px}
+.step:nth-child(4n+2),.step:nth-child(4n+4){transform:translateX(-30px)}
+.step:nth-child(4n+3){transform:translateX(-52px)}
+.node{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;border:1px solid transparent;cursor:pointer}
+.node.done{background:var(--pink);color:var(--on-pastel)}
+.node.active{background:var(--cta);color:var(--cta-text);box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--cta)}
+.node.milestone{background:var(--yellow);color:var(--on-pastel);width:72px;height:72px}
+.node.locked{background:var(--locked);border-color:var(--locked-border);color:var(--locked-ico);cursor:not-allowed}
+.step span{font-size:13px;font-weight:500;color:var(--text2);text-align:center;line-height:1.3}
+.step.current span{color:var(--text);font-weight:600}
+.cta-bar{bottom:0;z-index:6;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--border)}
+.cta-bar .btn{width:100%;height:48px}
+.scrim{position:fixed;inset:0;z-index:18;background:rgba(0,0,0,.45);visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+.drawer{position:fixed;top:0;bottom:0;left:max(0px,calc(50% - var(--maxw)/2));width:min(86vw,300px);z-index:20;background:var(--sidebar);color:var(--sb-text);border-right:1px solid var(--sb-border);padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;transform:translateX(-100%);visibility:hidden;transition:transform .22s,visibility .22s;overflow-y:auto}
+.open .drawer{transform:none;visibility:visible}
+.open .scrim{opacity:1;visibility:visible}
+.open{overflow:hidden}
+.d-head{display:flex;align-items:center;justify-content:space-between;padding:0 6px 24px}
+.d-close{width:44px;height:44px;border-radius:12px;border:1px solid var(--sb-border);background:transparent;color:var(--sb-text);display:grid;place-items:center;cursor:pointer}
+.nav{list-style:none;display:flex;flex-direction:column;gap:4px}
+.nav a{display:flex;align-items:center;gap:14px;min-height:48px;padding:0 12px;border-radius:12px;color:var(--sb-muted);text-decoration:none;font-weight:500}
+.nav a:active{background:var(--sb-hover)}
+.nav a[aria-current="page"]{background:var(--pink);color:var(--on-pastel);font-weight:600}
+.nav-sep{height:1px;background:var(--sb-border);margin:10px 4px}
+.lang-panel{left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important}
+@media (max-width:360px){.appbar .logo-word{display:none}}
+/* Tablet y superior: el contenido se centra y gana aire */
+@media (min-width:521px){:root{--maxw:560px}.stack{padding:20px 24px}.hello,.appbar{padding-left:24px;padding-right:24px}}
+</style></head><body>
+<div class="phone" id="app">
+<header class="appbar"><div class="l"><button class="burger" id="burger" aria-label="Abrir menú" aria-controls="drawer" aria-expanded="false"><svg class="ico " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span class="logo"><span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 14c2.5-6 5.5-6 9 0s6.5 6 9 0"/></svg></span><span class="logo-word">Tilde</span></span></div><div class="pills"><span class="pill pill-yellow"><svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.5 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 2.5 1.5 2C10 8 11 5 12 3z"/></svg>12</span><span class="pill pill-pink" title="Créditos"><svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>1.240</span></div></header>
+<div class="hello"><h1>Actividades</h1><p>Unidad <span data-unit>3</span> · Curso de <span data-course>Inglés</span></p></div>
+<main class="stack">
+<div class="card unit"><div><h2>Unidad 3: En la oficina</h2><p>Comunica plazos y acuerdos con claridad.</p></div><span class="pill pill-pink">4 de 7</span></div>
+<div class="card goal"><div class="ring"><svg width="68" height="68" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="30" fill="none" stroke="var(--track)" stroke-width="7"/><circle cx="34" cy="34" r="30" fill="none" stroke="var(--pink)" stroke-width="7" stroke-linecap="round" stroke-dasharray="188.50" stroke-dashoffset="75.40"/></svg><div class="c">30</div></div><div><h3>Meta diaria</h3><p>30 de 50 XP. Te faltan 20.</p></div></div>
+<div class="card potd"><span class="chip"><svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><div><h3>Problema del día</h3><p>+15 XP en 3 minutos</p></div><button class="go">Empezar</button></div>
+<ol class="path" aria-label="Ruta de aprendizaje"><li class="step"><button class="node done" aria-label="Saludos formales"><svg class="ico " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><span>Saludos formales</span></li><li class="step"><button class="node done" aria-label="Reuniones"><svg class="ico " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><span>Reuniones</span></li><li class="step"><button class="node done" aria-label="Correo electrónico"><svg class="ico " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><span>Correo electrónico</span></li><li class="step current"><button class="node active" aria-label="Negociar plazos"><svg class="ico " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5.5v13l10.5-6.5z"/></svg></button><span>Negociar plazos</span></li><li class="step"><button class="node locked" disabled aria-label="Pedir una prórroga"><svg class="ico " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><span>Pedir una prórroga</span></li><li class="step"><button class="node locked" disabled aria-label="Escribir un informe"><svg class="ico " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><span>Escribir un informe</span></li><li class="step"><button class="node milestone" aria-label="Hito: examen de unidad"><svg class="ico " width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8L3.5 9.7l5.9-.8z"/></svg></button><span>Hito: examen de unidad</span></li></ol>
+</main>
+<div class="fixed cta-bar"><button class="btn btn-primary">Continuar</button></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menú principal"><div class="d-head"><span class="logo"><span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 14c2.5-6 5.5-6 9 0s6.5 6 9 0"/></svg></span><span class="logo-word">Tilde</span></span><button class="d-close" id="close" aria-label="Cerrar menú"><svg class="ico " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><button class="lang-btn" aria-haspopup="dialog" aria-label="Cambiar de curso"><span class="code" data-lang-code>EN</span><span><small>Curso actual</small><b data-course>Inglés</b></span><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></button><nav><ul class="nav"><li><a href="#" aria-current="page"><svg class="ico " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h5.5"/></svg><span>Actividades</span></a></li><li><a href="#"><svg class="ico " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c0 4 2.5 7 6 8M11 5c-.5 3.5-3 6.5-7 8"/><path d="M13 20l4-9 4 9M14.5 17h5"/></svg><span>Traducir</span></a></li><li><a href="#"><svg class="ico " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Problema del día</span></a></li><li><a href="#"><svg class="ico " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-10M3 20h18"/></svg><span>Ranking</span></a></li><li><a href="#"><svg class="ico " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Tienda</span></a></li><li class="nav-sep" role="presentation"></li><li><a href="#"><svg class="ico " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg><span>Mi perfil</span></a></li><li><a href="#"><svg class="ico " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Ajustes</span></a></li></ul></nav></aside>
+</div>
+<div class="lang-layer" id="lang-layer"><div class="lang-panel" role="dialog" aria-modal="true" aria-labelledby="lp-title">
+<div class="lp-head"><h2 id="lp-title">Cambiar de curso</h2><button class="lp-close" aria-label="Cerrar"><svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p class="lp-sub">Las actividades se mostrarán en el idioma que elijas.</p>
+<div class="lp-label">Tus cursos</div><div class="lcards" id="lang-mine"></div>
+<div class="lp-label">Empezar un curso nuevo</div><div class="lcards" id="lang-new"></div>
+</div></div>
+<div class="modal-layer" id="lang-confirm"><div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="mc-title" aria-describedby="mc-desc">
+<span class="code" id="mc-code">FR</span><h2 id="mc-title"></h2><p id="mc-desc"></p>
+<div class="acts"><button class="btn btn-secondary" id="mc-cancel">Cancelar</button><button class="btn btn-primary" id="mc-ok">Empezar curso</button></div></div></div>
+<script>
+const app=document.getElementById('app'),bg=document.getElementById('burger');
+function set(o){app.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
+bg.addEventListener('click',()=>set(!app.classList.contains('open')));
+document.getElementById('close').addEventListener('click',()=>set(false));
+document.getElementById('scrim').addEventListener('click',()=>set(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+</script>
+<script>(function(){
+const L={en:{n:'Inglés',c:'EN',lvl:'Intermedio',p:72,u:3,s:true},de:{n:'Alemán',c:'DE',lvl:'Principiante',p:18,u:1,s:true},
+fr:{n:'Francés',c:'FR',u:1,s:false},it:{n:'Italiano',c:'IT',u:1,s:false},pt:{n:'Portugués',c:'PT',u:1,s:false},ja:{n:'Japonés',c:'JA',u:1,s:false}};
+const st={cur:'en',pending:null,opener:null};
+const $=s=>document.querySelector(s),layer=$('#lang-layer'),modal=$('#lang-confirm');
+function card(k){const l=L[k],cur=k===st.cur;
+ const sub=l.s?l.lvl+' · '+l.p+'%':'Sin empezar';
+ const tag=cur?'<span class="tag cur">Actual</span>':(l.s?'':'<span class="tag new">Nuevo</span>');
+ const bar=l.s?'<div class="bar"><span style="width:'+l.p+'%;background:var(--pink)"></span></div>':'';
+ return '<button class="lcard" data-k="'+k+'" aria-current="'+cur+'"><span class="code'+(l.s?'':' line')+'">'+l.c+'</span><span class="meta"><b>'+l.n+'</b><small>'+sub+'</small>'+bar+'</span>'+tag+'</button>'}
+function render(){const ks=Object.keys(L);
+ $('#lang-mine').innerHTML=ks.filter(k=>L[k].s).map(card).join('');
+ $('#lang-new').innerHTML=ks.filter(k=>!L[k].s).map(card).join('');
+ document.querySelectorAll('[data-course]').forEach(e=>e.textContent=L[st.cur].n);
+ document.querySelectorAll('[data-lang-code]').forEach(e=>e.textContent=L[st.cur].c);
+ document.querySelectorAll('[data-unit]').forEach(e=>e.textContent=L[st.cur].u);
+ document.documentElement.dataset.lang=st.cur}
+function openPanel(o){st.opener=o;layer.classList.add('open');const f=layer.querySelector('.lcard');f&&f.focus()}
+function closePanel(){layer.classList.remove('open');st.opener&&st.opener.focus()}
+function openModal(k){st.pending=k;const l=L[k];
+ $('#mc-code').textContent=l.c;$('#mc-title').textContent='¿Empezar el curso de '+l.n+'?';
+ $('#mc-desc').textContent='Se añadirá a tus cursos y empezarás desde la primera unidad. Tu progreso en '+L[st.cur].n+' se conserva.';
+ modal.classList.add('open');$('#mc-ok').focus()}
+function closeModal(){modal.classList.remove('open');const c=layer.querySelector('[data-k="'+st.pending+'"]');c&&c.focus()}
+document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>openPanel(b)));
+layer.addEventListener('click',e=>{
+ if(e.target===layer||e.target.closest('.lp-close'))return closePanel();
+ const c=e.target.closest('.lcard');if(!c)return;const k=c.dataset.k;
+ if(L[k].s){st.cur=k;render();closePanel()}else openModal(k)});
+$('#mc-cancel').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+$('#mc-ok').addEventListener('click',()=>{L[st.pending].s=true;L[st.pending].lvl='Principiante';L[st.pending].p=0;st.cur=st.pending;
+ modal.classList.remove('open');render();closePanel()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
+ if(modal.classList.contains('open'))closeModal();else if(layer.classList.contains('open'))closePanel()});
+render();})();</script>
+</body></html>
