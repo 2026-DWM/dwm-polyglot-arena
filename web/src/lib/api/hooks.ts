@@ -2,15 +2,8 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from ".";
+import { queryKeys } from "./keys";
 import type { LangCode } from "./types";
-
-export const queryKeys = {
-  user: ["user"] as const,
-  dailyGoal: ["daily-goal"] as const,
-  courses: ["courses"] as const,
-  unit: (lang: LangCode) => ["unit", lang] as const,
-  dailyChallenge: (lang: LangCode) => ["daily-challenge", lang] as const,
-};
 
 export function useUser() {
   return useQuery({ queryKey: queryKeys.user, queryFn: api.getUser });

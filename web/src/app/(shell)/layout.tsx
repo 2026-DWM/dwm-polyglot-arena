@@ -1,11 +1,20 @@
+import { HydrationBoundary } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/shell/app-shell";
 import { ShellProvider } from "@/components/shell/shell-context";
+import { getDehydratedState } from "@/lib/api/prefetch";
 
-export default function ShellLayout({ children }: { children: ReactNode }) {
+/**
+ * Los datos se precargan en el servidor y se deshidratan hacia el cliente: así el HTML del
+ * servidor y la primera pasada del cliente parten de los mismos datos (sin errores de hidratación).
+ */
+export default async function ShellLayout({ children }: { children: ReactNode }) {
+  const state = await getDehydratedState();
   return (
-    <ShellProvider>
-      <AppShell>{children}</AppShell>
-    </ShellProvider>
+    <HydrationBoundary state={state}>
+      <ShellProvider>
+        <AppShell>{children}</AppShell>
+      </ShellProvider>
+    </HydrationBoundary>
   );
 }
