@@ -21,6 +21,11 @@ depende_de: []
 | **D-10** | Arquitectura en tres capas; reglas de negocio solo en la API. | [vision-general](../05-arquitectura/vision-general.md) |
 | **D-11** | **Los prototipos HTML son la fuente de verdad** de la interfaz; ante conflicto con otro documento, manda el HTML. | [prototipos](../04-interfaz/prototipos/README.md) |
 | **D-12** | Estructura Curso → **Unidad** → Lección; cada unidad termina en un **hito: examen de unidad**. Sustituye a «Nivel» como agrupación. | [cursos-y-niveles](../01-dominio/cursos-y-niveles.md) |
-| **D-13** | Economía de **gemas** y **Tienda**, **Ranking**, **Problema del día** y **Traducir** forman parte de la navegación principal. | [gamificacion](../03-modulos/gamificacion.md) |
+| **D-13** | Economía de **créditos** y **Tienda**, **Ranking**, **Problema del día** y **Traducir** forman parte de la navegación principal. | [gamificacion](../03-modulos/gamificacion.md) |
 | **D-14** | Sistema de diseño plano (sin sombras, bordes de 1px), acentos pastel rosa y amarillo sobre índigo, en tema claro y oscuro. | [sistema-de-diseno](../04-interfaz/sistema-de-diseno.md) |
 | **D-15** | **Aparcados**: catálogo de cursos con inscripción y examen inicial. Todo curso empieza en la Unidad 1. | [aparcado](./aparcado.md) |
+| **D-16** | **Stack:** frontend Next.js (App Router, TypeScript estricto, Tailwind, TanStack Query) en `/web` y API ASP.NET Core en `/api`, proyectos separados con despliegue separado. **Sustituye a Blazor + Blazorise** y a MAUI. | [vision-general](../05-arquitectura/vision-general.md) |
+| **D-17** | La moneda se llama **créditos** (no gemas), con icono de tarjeta de crédito. **XP y créditos son magnitudes distintas** y no se mezclan. | [gamificacion](../03-modulos/gamificacion.md) |
+| **D-18** | **Logros vive dentro de Mi perfil**; el sidebar tiene siete apartados. | [pantallas](../04-interfaz/pantallas.md) |
+| **D-19** | El idioma va explícito en la URL (`/[lang]/…`) y el sidebar incluye un selector de curso con panel y confirmación. | [pantallas](../04-interfaz/pantallas.md) |
+| **D-20** | En v0 todo botón o acción sin funcionalidad se muestra desactivado, no oculto. | [presentacion](../05-arquitectura/presentacion.md) |
