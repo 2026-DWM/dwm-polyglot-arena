@@ -38,7 +38,7 @@ export const es = {
     milestone: "Hito: examen de unidad",
     dailyGoal: "Meta diaria",
     xpOf: (target: number) => `de ${target} XP`,
-    xpProgress: (current: number, target: number) => `${current} de ${target} XP`,
+    xpProgress: (current: number, target: number) => `${current} de ${target} XP.`,
     xpMissing: (missing: number) => `Te faltan ${missing} XP.`,
     xpMissingHint: "Una lección más y casi llegas.",
     xpMissingShort: (missing: number) => `Te faltan ${missing}.`,

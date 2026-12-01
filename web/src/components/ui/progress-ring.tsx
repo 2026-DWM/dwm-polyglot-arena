@@ -22,7 +22,7 @@ export function ProgressRing({
   className,
 }: ProgressRingProps) {
   const stroke = (9 / 104) * size;
-  const radius = size / 2 - stroke / 2 - (size / 104) * 0.5;
+  const radius = (44 / 104) * size;
   const circumference = 2 * Math.PI * radius;
   const ratio = max > 0 ? Math.min(1, Math.max(0, value / max)) : 0;
   return (

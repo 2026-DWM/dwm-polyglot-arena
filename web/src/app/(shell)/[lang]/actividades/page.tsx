@@ -1,5 +1,5 @@
-import { SectionPlaceholder } from "@/components/shell/section-placeholder";
+import { ActividadesScreen } from "@/components/actividades/actividades-screen";
 
 export default function ActividadesPage() {
-  return <SectionPlaceholder />;
+  return <ActividadesScreen />;
 }
