@@ -1,13 +1,12 @@
 "use client";
 
-import { ChevronsUpDown, X } from "lucide-react";
+import { X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { es } from "@/i18n/es";
-import { useCourses } from "@/lib/api/hooks";
 import { cn } from "@/lib/cn";
-import { CourseBadge } from "./course-badge";
+import { CourseSwitcher } from "./course-switcher";
 import { Logo } from "./logo";
 import { navOrder, parsePath, sectionHref, sections } from "./routes";
 import { useCurrentLang, useShell } from "./shell-context";
@@ -20,8 +19,6 @@ export function Sidebar() {
   const lang = useCurrentLang();
   const pathname = usePathname();
   const { section: activeSection } = parsePath(pathname);
-  const { data: courses } = useCourses();
-  const course = courses?.find((item) => item.code === lang);
   const closeRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
 
@@ -36,7 +33,8 @@ export function Sidebar() {
   useEffect(() => {
     if (!drawerOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setDrawerOpen(false);
+      // Con un diálogo abierto, Esc cierra solo el diálogo.
+      if (event.key === "Escape" && !document.querySelector("dialog[open]")) setDrawerOpen(false);
     };
     document.addEventListener("keydown", onKeyDown);
     const previousOverflow = document.documentElement.style.overflow;
@@ -87,32 +85,7 @@ export function Sidebar() {
           </button>
         </div>
 
-        <button
-          type="button"
-          disabled
-          aria-haspopup="dialog"
-          aria-label={es.shell.changeCourse}
-          className={cn(
-            "mb-5 flex min-h-14 w-full items-center gap-3 rounded-md border border-[color-mix(in_srgb,var(--sb-text)_22%,transparent)] bg-transparent px-3 py-2 text-left text-sb-text transition-colors",
-            "focus-visible:outline-sb-text focus-visible:outline-offset-2",
-            "enabled:cursor-pointer enabled:hover:border-[color-mix(in_srgb,var(--sb-text)_40%,transparent)] enabled:hover:bg-sb-hover",
-            "disabled:cursor-not-allowed disabled:opacity-50",
-          )}
-        >
-          <CourseBadge code={course?.badge ?? ""} />
-          <span>
-            <small className="block text-xs leading-tight text-sb-muted">
-              {es.shell.currentCourse}
-            </small>
-            <b className="block text-[15px] leading-[1.3] font-semibold">{course?.name ?? ""}</b>
-          </span>
-          <ChevronsUpDown
-            size={18}
-            strokeWidth={1.6}
-            aria-hidden="true"
-            className="ml-auto flex-none text-sb-muted"
-          />
-        </button>
+        <CourseSwitcher />
 
         <nav aria-label={es.nav.label}>
           <ul className="flex list-none flex-col gap-1">

@@ -50,6 +50,22 @@ export const es = {
     dailyProblemInfoShort: (minutes: number, xp: number) => `+${xp} XP en ${minutes} minutos`,
     dailyGoalRing: (current: number, target: number) => `Meta diaria: ${current} de ${target} XP`,
   },
+  courseSwitcher: {
+    title: "Cambiar de curso",
+    subtitle: "Las actividades se mostrarán en el idioma que elijas.",
+    close: "Cerrar",
+    started: "Tus cursos",
+    available: "Empezar un curso nuevo",
+    current: "Actual",
+    isNew: "Nuevo",
+    notStarted: "Sin empezar",
+    levelProgress: (level: string, percent: number) => `${level} · ${percent}%`,
+    confirmTitle: (name: string) => `¿Empezar el curso de ${name}?`,
+    confirmBody: (currentName: string) =>
+      `Se añadirá a tus cursos y empezarás desde la primera unidad. Tu progreso en ${currentName} se conserva.`,
+    cancel: "Cancelar",
+    confirm: "Empezar curso",
+  },
   placeholder: {
     body: "Esta sección todavía está en construcción.",
   },
