@@ -21,8 +21,14 @@ export function GoalCard({ goal }: { goal: DailyGoal }) {
             </div>
           </ProgressRing>
           <p className="text-sm text-text2">
-            <b className="font-semibold text-text">{es.home.xpMissing(missing)}</b>{" "}
-            {es.home.xpMissingHint}
+            {missing > 0 ? (
+              <>
+                <b className="font-semibold text-text">{es.home.xpMissing(missing)}</b>{" "}
+                {es.home.xpMissingHint}
+              </>
+            ) : (
+              <b className="font-semibold text-text">{es.home.dailyGoalDone}</b>
+            )}
           </p>
         </div>
       </div>
@@ -34,7 +40,9 @@ export function GoalCard({ goal }: { goal: DailyGoal }) {
         <div>
           <h3 className="text-[15px] font-bold">{es.home.dailyGoal}</h3>
           <p className="mt-0.5 text-[13px] text-text2">
-            {es.home.xpProgress(goal.current, goal.target)} {es.home.xpMissingShort(missing)}
+            {missing > 0
+              ? `${es.home.xpProgress(goal.current, goal.target)} ${es.home.xpMissingShort(missing)}`
+              : es.home.dailyGoalDone}
           </p>
         </div>
       </div>

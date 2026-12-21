@@ -7,30 +7,81 @@ import { Pill } from "@/components/ui/pill";
 import { es } from "@/i18n/es";
 import { useCourses, useUnit, useUser } from "@/lib/api/hooks";
 import { formatNumber } from "@/lib/format";
+import { AuthControls, useAuthState } from "./auth-controls";
 import { Logo } from "./logo";
 import { parsePath } from "./routes";
 import { useCurrentLang, useShell } from "./shell-context";
 
 type Heading = { title: string; subtitle?: string; subtitleShort?: string };
 
-/** Título y subtítulo de la pantalla actual. En Actividades es el saludo; en el resto, la sección. */
-function useHeading(): Heading {
-  const { section, lang: routeLang } = parsePath(usePathname());
+function Title({ heading, className }: { heading: Heading; className: string }): ReactNode {
+  return <h1 className={className}>{heading.title}</h1>;
+}
+
+function HeadingMarkup({ heading, mode }: { heading: Heading; mode: "desktop" | "mobile" }) {
+  if (mode === "desktop") {
+    return (
+      <div className="min-w-0 max-[860px]:hidden">
+        <Title heading={heading} className="text-xl font-bold" />
+        {heading.subtitle ? <p className="text-sm text-text2">{heading.subtitle}</p> : null}
+      </div>
+    );
+  }
+
+  return (
+    <div className="hidden px-4 pt-5 pb-1 max-[860px]:block min-[521px]:max-[860px]:px-6">
+      <Title heading={heading} className="text-[22px] font-extrabold" />
+      {(heading.subtitleShort ?? heading.subtitle) ? (
+        <p className="mt-0.5 text-sm text-text2">{heading.subtitleShort ?? heading.subtitle}</p>
+      ) : null}
+    </div>
+  );
+}
+
+function AuthenticatedHeading({ mode }: { mode: "desktop" | "mobile" }) {
+  const pathname = usePathname();
+  const { section, lang: routeLang } = parsePath(pathname);
   const lang = useCurrentLang();
   const { data: user } = useUser();
   const { data: unit } = useUnit(lang);
   const { data: courses } = useCourses();
 
-  if (section === "activities") {
-    return {
+  let heading: Heading;
+  if (pathname === "/acceso") {
+    heading = { title: "Acceso a un aprendizaje autónomo" };
+  } else if (section === "activities") {
+    heading = {
       title: user ? es.home.greeting(user.name) : "",
       subtitle: unit ? es.home.today(unit.todayTopic, unit.estimatedMinutes) : undefined,
       subtitleShort: unit ? es.home.todayShort(unit.todayTopic, unit.estimatedMinutes) : undefined,
     };
+  } else if (!section) {
+    heading = { title: es.brand };
+  } else {
+    const courseName = courses?.find((course) => course.code === lang)?.name;
+    heading = { title: es.nav[section], subtitle: routeLang ? courseName : undefined };
   }
-  if (!section) return { title: es.brand };
-  const courseName = courses?.find((course) => course.code === lang)?.name;
-  return { title: es.nav[section], subtitle: routeLang ? courseName : undefined };
+
+  return <HeadingMarkup heading={heading} mode={mode} />;
+}
+
+function GuestHeading({ mode }: { mode: "desktop" | "mobile" }) {
+  const pathname = usePathname();
+  const { section, lang: routeLang } = parsePath(pathname);
+  const lang = useCurrentLang();
+  const { data: courses } = useCourses();
+
+  let heading: Heading;
+  if (pathname === "/acceso") {
+    heading = { title: "Acceso a un aprendizaje autónomo" };
+  } else if (!section) {
+    heading = { title: es.brand };
+  } else {
+    const courseName = courses?.find((course) => course.code === lang)?.name;
+    heading = { title: es.nav[section], subtitle: routeLang ? courseName : undefined };
+  }
+
+  return <HeadingMarkup heading={heading} mode={mode} />;
 }
 
 function Pills() {
@@ -55,13 +106,10 @@ function Pills() {
   );
 }
 
-function Title({ heading, className }: { heading: Heading; className: string }): ReactNode {
-  return <h1 className={className}>{heading.title}</h1>;
-}
-
 export function Topbar() {
+  const pathname = usePathname();
   const { drawerOpen, setDrawerOpen, burgerRef } = useShell();
-  const heading = useHeading();
+  const authState = useAuthState();
 
   return (
     <>
@@ -81,20 +129,23 @@ export function Topbar() {
           <span className="hidden max-[860px]:inline-flex">
             <Logo />
           </span>
-          <div className="min-w-0 max-[860px]:hidden">
-            <Title heading={heading} className="text-xl font-bold" />
-            {heading.subtitle ? <p className="text-sm text-text2">{heading.subtitle}</p> : null}
-          </div>
+          {authState === "authenticated" ? (
+            <AuthenticatedHeading mode="desktop" />
+          ) : (
+            <GuestHeading mode="desktop" />
+          )}
         </div>
-        <Pills />
+        <div className="flex flex-wrap items-center justify-end gap-2.5 max-[860px]:gap-2">
+          {authState === "authenticated" && !pathname?.startsWith("/acceso") && !pathname?.startsWith("/empezar") ? <Pills /> : null}
+          {!pathname?.startsWith("/acceso") && !pathname?.startsWith("/empezar") && <AuthControls />}
+        </div>
       </header>
 
-      <div className="hidden px-4 pt-5 pb-1 max-[860px]:block min-[521px]:max-[860px]:px-6">
-        <Title heading={heading} className="text-[22px] font-extrabold" />
-        {(heading.subtitleShort ?? heading.subtitle) ? (
-          <p className="mt-0.5 text-sm text-text2">{heading.subtitleShort ?? heading.subtitle}</p>
-        ) : null}
-      </div>
+      {authState === "authenticated" ? (
+        <AuthenticatedHeading mode="mobile" />
+      ) : (
+        <GuestHeading mode="mobile" />
+      )}
     </>
   );
 }

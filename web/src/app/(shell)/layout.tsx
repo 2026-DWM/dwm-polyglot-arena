@@ -2,6 +2,7 @@ import { HydrationBoundary } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/shell/app-shell";
 import { ShellProvider } from "@/components/shell/shell-context";
+import { ThemeSync } from "@/components/shell/theme-sync";
 import { getDehydratedState } from "@/lib/api/prefetch";
 
 /**
@@ -13,6 +14,7 @@ export default async function ShellLayout({ children }: { children: ReactNode })
   return (
     <HydrationBoundary state={state}>
       <ShellProvider>
+        <ThemeSync />
         <AppShell>{children}</AppShell>
       </ShellProvider>
     </HydrationBoundary>

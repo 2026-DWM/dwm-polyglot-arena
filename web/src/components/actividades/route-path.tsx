@@ -1,6 +1,7 @@
 import { Check, Lock, Play, Star, type LucideIcon } from "lucide-react";
+import Link from "next/link";
 import { es } from "@/i18n/es";
-import type { LessonNode, NodeState } from "@/lib/api/types";
+import type { LangCode, LessonNode, NodeState } from "@/lib/api/types";
 import { cn } from "@/lib/cn";
 
 const icons: Record<NodeState, LucideIcon> = {
@@ -25,29 +26,94 @@ const zigzag = [
   "-translate-x-[44px] max-[860px]:-translate-x-[30px]",
 ];
 
-/**
- * Los nodos aún no abren lecciones, así que están desactivados (`disabled`). Conservan el color de
- * su estado —completado, activo, hito o bloqueado— porque es lo que comunica el progreso.
- */
-function Node({ node }: { node: LessonNode }) {
+function Node({
+  node,
+  lang,
+  unitNumber,
+  milestoneUnlocked,
+}: {
+  node: LessonNode;
+  lang: LangCode;
+  unitNumber: number;
+  milestoneUnlocked: boolean;
+}) {
   const Icon = icons[node.state];
   const size = node.state === "milestone" ? 30 : 26;
+  const baseClass = cn(
+    "grid size-[68px] place-items-center rounded-full border border-transparent transition-opacity max-[860px]:size-16",
+    nodeStyles[node.state],
+  );
+
+  // CUR-R07 / UI-R05: solo los nodos completados, activo o hito desbloqueado son navegables.
+  if (node.state === "done" || node.state === "active") {
+      const statusBadge = (state: string) => {
+    if (state === "done" || state === "completed") return "Completada";
+    if (state === "locked") return "Bloqueada";
+    return null;
+  };
+  return (
+      <Link
+        href={node.state === "done" ? "#" : `/${lang}/estudiar/${node.id}`}
+        aria-label={node.title}
+        className={cn(baseClass, "hover:opacity-90")}
+      >
+        <Icon size={size} strokeWidth={1.6} aria-hidden="true" />
+      </Link>
+    );
+  }
+
+  if (node.state === "milestone" && milestoneUnlocked) {
+      const statusBadge = (state: string) => {
+    if (state === "done" || state === "completed") return "Completada";
+    if (state === "locked") return "Bloqueada";
+    return null;
+  };
+  return (
+      <Link
+        href={`/${lang}/examen/${unitNumber}`}
+        aria-label={node.title}
+        className={cn(baseClass, "hover:opacity-90")}
+      >
+        <Icon size={size} strokeWidth={1.6} aria-hidden="true" />
+      </Link>
+    );
+  }
+
+    const statusBadge = (state: string) => {
+    if (state === "done" || state === "completed") return "Completada";
+    if (state === "locked") return "Bloqueada";
+    return null;
+  };
   return (
     <button
       type="button"
       disabled
       aria-label={node.title}
-      className={cn(
-        "grid size-[68px] cursor-not-allowed place-items-center rounded-full border border-transparent max-[860px]:size-16",
-        nodeStyles[node.state],
-      )}
+      className={cn(baseClass, "cursor-not-allowed")}
     >
       <Icon size={size} strokeWidth={1.6} aria-hidden="true" />
     </button>
   );
 }
 
-export function RoutePath({ nodes }: { nodes: LessonNode[] }) {
+export function RoutePath({
+  nodes,
+  lang,
+  unitNumber,
+}: {
+  nodes: LessonNode[];
+  lang: LangCode;
+  unitNumber: number;
+}) {
+  const milestoneUnlocked = nodes
+    .filter((n) => n.state !== "milestone" && !n.isMilestone)
+    .every((n) => n.state === "done");
+
+    const statusBadge = (state: string) => {
+    if (state === "done" || state === "completed") return "Completada";
+    if (state === "locked") return "Bloqueada";
+    return null;
+  };
   return (
     <ol
       aria-label={es.home.route}
@@ -61,7 +127,12 @@ export function RoutePath({ nodes }: { nodes: LessonNode[] }) {
             zigzag[index % 4],
           )}
         >
-          <Node node={node} />
+          <Node
+            node={node}
+            lang={lang}
+            unitNumber={unitNumber}
+            milestoneUnlocked={milestoneUnlocked}
+          />
           <span
             className={cn(
               "text-center text-[13px] leading-[1.3] font-medium text-text2",

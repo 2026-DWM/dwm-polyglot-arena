@@ -21,7 +21,7 @@ export async function getDehydratedState(): Promise<DehydratedState> {
       }),
       queryClient.prefetchQuery({
         queryKey: queryKeys.dailyChallenge(lang),
-        queryFn: () => api.getDailyChallenge(),
+        queryFn: () => api.getDailyChallenge(lang),
       }),
     ]),
   ]);
