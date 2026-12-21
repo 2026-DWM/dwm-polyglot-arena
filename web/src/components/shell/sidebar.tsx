@@ -1,140 +1,295 @@
 "use client";
 
-import { X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
-import { es } from "@/i18n/es";
-import { cn } from "@/lib/cn";
-import { CourseSwitcher } from "./course-switcher";
+import { useEffect, useRef, useState } from "react";
+import {
+  BookOpen,
+  Check,
+  ChevronDown,
+  Globe,
+  GraduationCap,
+  Languages,
+  Layers,
+  Lightbulb,
+  ShoppingBag,
+  Trophy,
+  User,
+  Settings,
+  X,
+} from "lucide-react";
 import { Logo } from "./logo";
-import { navOrder, parsePath, sectionHref, sections } from "./routes";
-import { useCurrentLang, useShell } from "./shell-context";
+import { cn } from "@/lib/cn";
+import type { LangCode } from "@/lib/api/types";
+import { useShell } from "./shell-context";
+import { useProfile } from "@/lib/api/hooks";
 
-/** Ancho a partir del cual el sidebar es fijo; por debajo es un panel lateral. */
-const DESKTOP_QUERY = "(min-width: 861px)";
+const LANG_CODES = ["ar", "en", "es", "fr", "it", "ja", "ru", "zh"] as const;
 
-export function Sidebar() {
-  const { drawerOpen, setDrawerOpen, burgerRef } = useShell();
-  const lang = useCurrentLang();
-  const pathname = usePathname();
-  const { section: activeSection } = parsePath(pathname);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const wasOpen = useRef(false);
+const SIDEBAR_LANG_OPTIONS = [
+  { code: "ar", label: "Árabe", native: "العربية" },
+  { code: "en", label: "Inglés", native: "English" },
+  { code: "es", label: "Español", native: "Español" },
+  { code: "fr", label: "Francés", native: "Français" },
+  { code: "it", label: "Italiano", native: "Italiano" },
+  { code: "ja", label: "Japonés", native: "日本語" },
+  { code: "ru", label: "Ruso", native: "Русский" },
+  { code: "zh", label: "Chino", native: "中文" },
+] as const;
 
-  // Foco: al abrir va al botón de cerrar; al cerrar vuelve a la hamburguesa.
+type SidebarProps = {
+  open?: boolean;
+  onClose?: () => void;
+};
+
+export function Sidebar({ open = false, onClose }: SidebarProps) {
+  const pathname = usePathname() || "/";
+  
+  const segments = pathname.split("/").filter(Boolean);
+  const { lastLang, setLastLang } = useShell();
+  const { data: profile } = useProfile();
+  const myCourses = Array.isArray((profile as { myCourses?: Array<{ code: string; name?: string; level?: string; progressPercent?: number }> } | undefined)?.myCourses)
+    ? (profile as { myCourses: Array<{ code: string; name?: string; level?: string; progressPercent?: number }> }).myCourses
+    : [];
+  const [mounted, setMounted] = useState(false);
+  const [savedLang, setSavedLang] = useState<string | null>(null);
+
   useEffect(() => {
-    if (drawerOpen) closeRef.current?.focus();
-    else if (wasOpen.current) burgerRef.current?.focus();
-    wasOpen.current = drawerOpen;
-  }, [drawerOpen, burgerRef]);
+    setMounted(true);
+    try {
+      setSavedLang(window.localStorage.getItem("polyglot_lang"));
+    } catch {}
+  }, []);
 
-  // Con el panel abierto: Esc lo cierra y el fondo no hace scroll.
+  const fallbackLang = (mounted ? savedLang : null) ?? lastLang ?? myCourses[0]?.code ?? "en";
+  const activeLang = LANG_CODES.includes(segments[0] as (typeof LANG_CODES)[number])
+    ? segments[0]
+    : fallbackLang;
+  const enrolledMap = new Map(myCourses.map((c) => [c.code, c]));
+  const enrolledCodes = new Set<string>(myCourses.map((c) => c.code));
+
+  const isAcceso = pathname === "/acceso" || pathname.startsWith("/acceso/");
+  const activitiesHref = `/${activeLang}/actividades`;
+  const flashcardsHref = `/${activeLang}/flashcards`;
+
+  const navItems = [
+    { label: "Actividades", href: activitiesHref, icon: BookOpen },
+    { label: "Flashcards", href: flashcardsHref, icon: Layers },
+    { label: "Traducir", href: "/traducir", icon: Languages },
+    { label: "Problema del día", href: `/${activeLang}/problema-del-dia`, icon: Lightbulb },
+    { label: "Ranking", href: `/${activeLang}/ranking`, icon: Trophy },
+    { label: "Tienda", href: "/tienda", icon: ShoppingBag },
+  ] as const;
+const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const langMenuRef = useRef<HTMLDivElement | null>(null);
+  const currentLangMeta =
+    SIDEBAR_LANG_OPTIONS.find((item) => item.code === activeLang) ?? SIDEBAR_LANG_OPTIONS[1];
+
   useEffect(() => {
-    if (!drawerOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      // Con un diálogo abierto, Esc cierra solo el diálogo.
-      if (event.key === "Escape" && !document.querySelector("dialog[open]")) setDrawerOpen(false);
+    if (!langMenuOpen) return;
+    const onDocClick = (e: MouseEvent) => {
+      if (langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
+        setLangMenuOpen(false);
+      }
     };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLangMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onDocClick);
     document.addEventListener("keydown", onKeyDown);
-    const previousOverflow = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
     return () => {
+      document.removeEventListener("mousedown", onDocClick);
       document.removeEventListener("keydown", onKeyDown);
-      document.documentElement.style.overflow = previousOverflow;
     };
-  }, [drawerOpen, setDrawerOpen]);
+  }, [langMenuOpen]);
 
-  // Al ensanchar la ventana el sidebar pasa a ser fijo: se cierra el panel.
-  useEffect(() => {
-    const query = window.matchMedia(DESKTOP_QUERY);
-    const onChange = (event: MediaQueryListEvent) => {
-      if (event.matches) setDrawerOpen(false);
-    };
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
-  }, [setDrawerOpen]);
+  const handleSelectSidebarLang = (nextLang: string) => {
+    setLangMenuOpen(false);
+    try {
+      window.localStorage.setItem("polyglot_lang", nextLang);
+      document.cookie = `polyglot_lang=${nextLang}; path=/; max-age=2592000`;
+      setLastLang(nextLang as LangCode);
+    } catch {}
+    if (onClose) onClose();
+    const target = enrolledCodes.has(nextLang)
+      ? `/${nextLang}/actividades`
+      : `/empezar?lang=${nextLang}&mode=1`;
+    window.location.href = target;
+  };
 
-  return (
-    <>
-      <aside
-        id="sidebar"
-        aria-label={es.shell.mainMenu}
-        data-open={drawerOpen}
-        className={cn(
-          "fixed inset-y-0 left-0 z-10 flex w-[252px] flex-col border-r border-sb-border bg-sidebar px-4 py-6 text-sb-text",
-          // ≤860px: panel lateral alineado con la columna del contenido.
-          "max-[860px]:left-[max(0px,calc(50%-var(--maxw)/2))] max-[860px]:z-20 max-[860px]:w-[min(86vw,300px)]",
-          "max-[860px]:invisible max-[860px]:-translate-x-full max-[860px]:overflow-y-auto",
-          "max-[860px]:pt-[calc(16px+env(safe-area-inset-top))] max-[860px]:pb-[calc(16px+env(safe-area-inset-bottom))]",
-          // Visible al instante al abrir (para poder enfocar) y oculto tras deslizarse al cerrar.
-          "max-[860px]:[transition:transform_220ms,visibility_0s_linear_220ms] max-[860px]:data-[open=true]:[transition:transform_220ms,visibility_0s]",
-          "max-[860px]:data-[open=true]:visible max-[860px]:data-[open=true]:translate-x-0",
-        )}
-      >
-        <div className="flex items-center justify-between px-2.5 pt-1 pb-7 max-[860px]:px-1.5 max-[860px]:pt-0 max-[860px]:pb-6">
-          <Logo />
+  const content = (
+    <aside className="flex h-dvh w-[252px] shrink-0 flex-col bg-sidebar text-sidebar-text min-[861px]:fixed min-[861px]:inset-y-0 min-[861px]:left-0 min-[861px]:z-30">
+      <div className="flex items-center justify-between px-5 pt-6 pb-4">
+        <Link
+          href="/"
+          onClick={onClose}
+          className="inline-flex shrink-0 items-center whitespace-nowrap focus:outline-none"
+        >
+          <Logo className="shrink-0 whitespace-nowrap" />
+        </Link>
+        {onClose && (
           <button
-            ref={closeRef}
             type="button"
-            aria-label={es.shell.closeMenu}
-            onClick={() => setDrawerOpen(false)}
-            className="hidden size-11 place-items-center rounded-md border border-sb-border text-sb-text focus-visible:outline-sb-text max-[860px]:grid"
+            onClick={onClose}
+            aria-label="Cerrar menú"
+            className="rounded-lg p-1.5 text-white/70 hover:bg-white/10 hover:text-white min-[861px]:hidden"
           >
-            <X size={22} strokeWidth={1.6} aria-hidden="true" />
+            <X size={18} />
           </button>
-        </div>
+        )}
+      </div>
 
-        <CourseSwitcher />
+      {!isAcceso && (
+        <div className="flex flex-1 flex-col overflow-y-auto pb-12">
+          <div ref={langMenuRef} className="relative px-3 pt-1 pb-3">
+            <button
+              type="button"
+              onClick={() => setLangMenuOpen((prev) => !prev)}
+              aria-expanded={langMenuOpen}
+              aria-haspopup="listbox"
+              className={cn(
+                "group flex w-full items-center justify-between gap-2.5 rounded-2xl border px-3.5 py-2.5 text-left transition-all",
+                langMenuOpen
+                  ? "border-white/30 bg-white/14 shadow-md"
+                  : "border-white/12 bg-white/7 hover:border-white/25 hover:bg-white/11"
+              )}
+            >
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/12 text-white">
+                  <Globe size={16} strokeWidth={1.9} aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <div className="text-[10px] font-semibold tracking-widest text-white/55 uppercase">
+                    Idioma
+                  </div>
+                  <div className="truncate text-sm font-bold text-white">
+                    {currentLangMeta.label}
+                  </div>
+                </div>
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5">
+                <span className="rounded-md bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-white/80 uppercase">
+                  {activeLang}
+                </span>
+                <ChevronDown
+                  size={15}
+                  className={cn(
+                    "text-white/70 transition-transform duration-200",
+                    langMenuOpen && "rotate-180 text-white"
+                  )}
+                  aria-hidden="true"
+                />
+              </div>
+            </button>
 
-        <nav aria-label={es.nav.label}>
-          <ul className="flex list-none flex-col gap-1">
-            {navOrder.map((entry, index) => {
-              if (entry === "separator") {
-                return (
-                  <li
-                    key={`separator-${index}`}
-                    role="presentation"
-                    className="mx-1 my-2.5 h-px bg-sb-border opacity-60"
-                  />
-                );
-              }
-              const Icon = sections[entry].icon;
-              const active = activeSection === entry;
+            {langMenuOpen && (
+              <div
+                  role="listbox"
+                  aria-label="Seleccionar idioma"
+                  className="absolute right-3 left-3 z-40 mt-2 max-h-[360px] overflow-y-auto rounded-2xl border border-white/15 bg-[#1d1433] p-1.5 shadow-2xl ring-1 ring-black/40"
+                >
+                  {myCourses.length > 0 && (
+                    <div className="mb-1 border-b border-white/10 px-2.5 py-1.5">
+                      <div className="text-[10px] font-semibold tracking-wider text-white/50 uppercase">
+                        Mis cursos ({myCourses.length})
+                      </div>
+                      <div className="mt-1 flex flex-wrap gap-1">
+                        {myCourses.map((c) => (
+                          <span
+                            key={c.code}
+                            className="inline-flex items-center gap-1 rounded-md bg-emerald-400/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300"
+                          >
+                            <GraduationCap size={10} aria-hidden="true" />
+                            <span>{c.code.toUpperCase()}</span>
+                            {typeof c.progressPercent === "number" && (
+                              <span className="text-emerald-200/80">{c.progressPercent}%</span>
+                            )}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                {SIDEBAR_LANG_OPTIONS.map((item) => {
+                  const isCurrent = item.code === activeLang;
+                  return (
+                    <button
+                      key={item.code}
+                      type="button"
+                      role="option"
+                      aria-selected={isCurrent}
+                      onClick={() => handleSelectSidebarLang(item.code)}
+                      className={cn(
+                        "flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition-colors",
+                        isCurrent
+                          ? "bg-white/16 font-bold text-white"
+                          : "font-medium text-white/80 hover:bg-white/9 hover:text-white"
+                      )}
+                    >
+                      <span className="flex items-center gap-2">
+                        <span>{item.label}</span>
+                        <span className="text-xs text-white/45">{item.native}</span>
+                      </span>
+                      {isCurrent && <Check size={15} className="text-emerald-300" aria-hidden="true" />}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          <nav className="space-y-1 px-3 py-2" aria-label={"Principal"}>
+            {navItems.map(({ label, href, icon: Icon }) => {
+              const active = pathname === href || pathname?.startsWith(`${href}/`);
               return (
-                <li key={entry}>
-                  <Link
-                    href={sectionHref(entry, lang)}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => setDrawerOpen(false)}
-                    className={cn(
-                      "flex h-11 items-center gap-3.5 rounded-md px-3 text-[15px] font-medium text-sb-muted no-underline transition-colors",
-                      "focus-visible:-outline-offset-2 focus-visible:outline-sb-text",
-                      "not-aria-[current=page]:hover:bg-sb-hover not-aria-[current=page]:hover:text-sb-text",
-                      "not-aria-[current=page]:active:bg-[color-mix(in_srgb,var(--sb-text)_14%,transparent)] not-aria-[current=page]:active:text-sb-text",
-                      "aria-[current=page]:bg-pink aria-[current=page]:font-semibold aria-[current=page]:text-on-pastel",
-                      "max-[860px]:min-h-12",
-                    )}
-                  >
-                    <Icon size={20} strokeWidth={1.6} aria-hidden="true" className="flex-none" />
-                    <span>{es.nav[entry]}</span>
-                  </Link>
-                </li>
+                <Link
+                  key={href}
+                  href={href}
+                  onClick={onClose}
+                  className={cn(
+                    "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
+                    active
+                      ? "bg-white/12 text-white"
+                      : "text-white/75 hover:bg-white/8 hover:text-white"
+                  )}
+                >
+                  <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
+                  <span>{label}</span>
+                </Link>
               );
             })}
-          </ul>
-        </nav>
-      </aside>
 
-      <div
-        aria-hidden="true"
-        onClick={() => setDrawerOpen(false)}
-        data-open={drawerOpen}
-        className={cn(
-          "fixed inset-0 z-[19] invisible bg-black/45 opacity-0 transition-[opacity,visibility] duration-200",
-          "data-[open=true]:visible data-[open=true]:opacity-100 min-[861px]:hidden",
-        )}
-      />
-    </>
+            <div className="mt-5 space-y-1 border-t border-white/10 pt-4">
+              <Link
+                href="/perfil"
+                onClick={onClose}
+                className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/75 transition-colors hover:bg-white/8 hover:text-white"
+              >
+                <User size={18} strokeWidth={1.8} aria-hidden="true" />
+                <span>{"Mi perfil"}</span>
+              </Link>
+              <Link
+                href="/ajustes"
+                onClick={onClose}
+                className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/75 transition-colors hover:bg-white/8 hover:text-white"
+              >
+                <Settings size={18} strokeWidth={1.8} aria-hidden="true" />
+                <span>{"Ajustes"}</span>
+              </Link>
+            </div>
+          </nav>
+        </div>
+      )}
+    </aside>
   );
+
+  if (onClose) {
+    return open ? (
+      <div className="fixed inset-0 z-40 flex min-[861px]:hidden">
+        <div className="fixed inset-0 bg-black/50" onClick={onClose} />
+        <div className="relative z-10">{content}</div>
+      </div>
+    ) : null;
+  }
+
+  return <div className="hidden min-[861px]:block">{content}</div>;
 }

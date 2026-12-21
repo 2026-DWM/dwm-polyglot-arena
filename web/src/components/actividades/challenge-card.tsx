@@ -1,11 +1,25 @@
 import { Lightbulb } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { es } from "@/i18n/es";
-import type { DailyChallenge } from "@/lib/api/types";
+import type { DailyChallenge, LangCode } from "@/lib/api/types";
 
-/** Problema del día. El reto aún no existe: el botón está desactivado. */
-export function ChallengeCard({ challenge }: { challenge: DailyChallenge }) {
+const inverseLink =
+  "inline-flex h-11 min-w-11 items-center justify-center rounded-md bg-on-pastel px-5 text-[15px] font-semibold text-yellow no-underline transition-opacity hover:opacity-90";
+
+/** Problema del día (tarjeta amarilla pastel). */
+export function ChallengeCard({
+  challenge,
+  lang,
+}: {
+  challenge: DailyChallenge;
+  lang: LangCode;
+}) {
+  const href = `/${lang}/problema-del-dia`;
+  const buttonLabel = challenge.completedToday
+    ? es.home.dailyProblemCompleted
+    : es.home.dailyProblemStart;
+
   return (
     <Card tone="yellow" className="max-[860px]:order-3">
       <div className="max-[860px]:hidden">
@@ -17,9 +31,9 @@ export function ChallengeCard({ challenge }: { challenge: DailyChallenge }) {
         <p className="mb-[18px] text-sm opacity-85">
           {es.home.dailyProblemInfo(challenge.minutes, challenge.rewardXp)}
         </p>
-        <Button variant="inverse" disabled className="w-full">
-          {es.home.dailyProblemStart}
-        </Button>
+        <Link href={href} className={`${inverseLink} w-full`}>
+          {buttonLabel}
+        </Link>
       </div>
 
       <div className="hidden items-center gap-3.5 max-[860px]:flex">
@@ -32,9 +46,9 @@ export function ChallengeCard({ challenge }: { challenge: DailyChallenge }) {
             {es.home.dailyProblemInfoShort(challenge.minutes, challenge.rewardXp)}
           </p>
         </div>
-        <Button variant="inverse" disabled className="ml-auto flex-none rounded-[11px] px-3.5">
-          {es.home.dailyProblemStartShort}
-        </Button>
+        <Link href={href} className={`${inverseLink} ml-auto flex-none rounded-[11px] px-3.5`}>
+          {challenge.completedToday ? es.home.dailyProblemCompleted : es.home.dailyProblemStartShort}
+        </Link>
       </div>
     </Card>
   );

@@ -31,6 +31,12 @@ const DEFAULT_LANG: LangCode = "en";
 export function ShellProvider({ children }: { children: ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [lastLang, setLastLang] = useState<LangCode>(DEFAULT_LANG);
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("polyglot_lang") as LangCode | null;
+      if (saved) setLastLang(saved);
+    } catch {}
+  }, []);
   const burgerRef = useRef<HTMLButtonElement | null>(null);
   const value = useMemo(
     () => ({ drawerOpen, setDrawerOpen, burgerRef, lastLang, setLastLang }),

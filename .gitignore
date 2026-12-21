@@ -10,3 +10,10 @@ node_modules/
 # Local
 .env*.local
 .claude/settings.local.json
+
+# Visual Studio / Local
+.vs/
+*.suo
+*.userosscache
+*.sln.docstates
+appsettings.Local.json
